@@ -79,7 +79,7 @@ then visit http://localhost:8080.
 |------|------------|
 | index.html, styles.css, app.js | The website |
 | site-data.js | Your shop's details and items |
-| assets/ | Your logo and item pictures |
+| assets/ | Your logo, banner and item pictures |
 | Dockerfile, nginx.conf, .dockerignore | How to run it in a container |
 | ${PROJECT_FILE} | Your project's settings, which the studio reads when you open the project again |
 `
@@ -96,6 +96,12 @@ export function buildProject(input, images = new Map(), opts = {}) {
   const used = new Set()
   const keep = (p) => (p && validImagePath(p) && images.has(p) ? (used.add(p), p) : '')
   cfg.business.logo = keep(cfg.business.logo)
+  cfg.business.hero = keep(cfg.business.hero)
+  for (const [k, p] of Object.entries(cfg.business.catImages)) {
+    const kept = keep(p)
+    if (kept) cfg.business.catImages[k] = kept
+    else delete cfg.business.catImages[k]
+  }
   for (const it of cfg.items) it.image = keep(it.image)
 
   const urlOf = (path) => (preview ? opts.urlFor(path, images.get(path), mimeFor(path)) : path)
@@ -111,6 +117,8 @@ export function buildProject(input, images = new Map(), opts = {}) {
     layout: cfg.business.layout,
     style: cfg.business.style,
     logo: cfg.business.logo ? urlOf(cfg.business.logo) : '',
+    hero: cfg.business.hero ? urlOf(cfg.business.hero) : '',
+    catImages: Object.fromEntries(Object.entries(cfg.business.catImages).map(([k, p]) => [k, urlOf(p)])),
     currency: cfg.business.currency,
     phone: cfg.business.phone,
     whatsapp: cfg.business.whatsapp,

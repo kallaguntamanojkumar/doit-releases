@@ -32,7 +32,7 @@ export async function openProject(bytes) {
   const config = normalize(raw)
   const images = new Map()
   const warnings = []
-  const want = new Set([config.business.logo, ...config.items.map((i) => i.image)].filter(Boolean))
+  const want = new Set([config.business.logo, config.business.hero, ...Object.values(config.business.catImages), ...config.items.map((i) => i.image)].filter(Boolean))
   for (const path of want) {
     const data = validImagePath(path) ? files.get(root + path) : undefined
     if (data && sniff(path, data)) images.set(path, data)
@@ -40,6 +40,8 @@ export async function openProject(bytes) {
   }
   const dropped = (p) => p && !images.has(p)
   if (dropped(config.business.logo)) config.business.logo = ''
+  if (dropped(config.business.hero)) config.business.hero = ''
+  for (const [k, p] of Object.entries(config.business.catImages)) if (dropped(p)) delete config.business.catImages[k]
   for (const it of config.items) if (dropped(it.image)) it.image = ''
   return { config, images, warnings }
 }

@@ -1,6 +1,8 @@
 // The starting points. Each one is a whole shop: its look (layout and style), its banner, the
 // promises under it, and sample items to replace. Items are written as rows to keep this short:
 // [name, price, category, unit, description, badge, emoji, mrp]. `mrp` is the crossed-out price.
+// `stock` names free photos in stock/ (CC0 or public domain, see stock/CREDITS.md) that are copied
+// into a new project: a banner photo and pictures for the category tiles.
 
 const R = '₹'
 const base = (o) => ({ currency: R, ...o })
@@ -12,6 +14,7 @@ export const TEMPLATES = {
     blurb: 'Vegetables, fruit, dairy and staples, with a cart and ordering on WhatsApp.',
     icon: '🛒',
     config: {
+      stock: {'hero': 'grocery/hero.webp', 'cats': {'Vegetables': 'grocery/cat-vegetables.webp', 'Dairy and eggs': 'grocery/cat-dairy-and-eggs.webp'}},
       business: base({
         name: 'Fresh Basket',
         tagline: 'Fresh groceries, delivered to your door',
@@ -47,6 +50,7 @@ export const TEMPLATES = {
     blurb: 'Clothes, footwear and accessories with offer prices, like a proper online fashion store.',
     icon: '👗',
     config: {
+      stock: {'cats': {'Women': 'fashion/cat-women.webp'}},
       business: base({
         name: 'Urban Thread',
         tagline: 'Everyday style, made affordable',
@@ -80,6 +84,7 @@ export const TEMPLATES = {
     blurb: 'Phones, audio and accessories with discounts, ratings and a dark, bold look.',
     icon: '🎧',
     config: {
+      stock: {'hero': 'electronics/hero.webp', 'cats': {'Audio': 'electronics/cat-audio.webp', 'Accessories': 'electronics/cat-accessories.webp', 'Computers': 'electronics/cat-computers.webp'}},
       business: base({
         name: 'Gadget Hub',
         tagline: 'The latest tech at honest prices',
@@ -113,6 +118,7 @@ export const TEMPLATES = {
     blurb: 'Bike or car parts by category, with the models each fits. Customers order by WhatsApp.',
     icon: '🔧',
     config: {
+      stock: {'hero': 'parts/hero.webp', 'cats': {'Drive': 'parts/cat-drive.webp', 'Brakes': 'parts/cat-brakes.webp', 'Engine': 'parts/cat-engine.webp'}},
       business: base({
         name: 'Ravi Bike Works',
         tagline: 'Genuine bike spares and quick service',
@@ -144,6 +150,7 @@ export const TEMPLATES = {
     blurb: 'A menu by section with veg and non-veg marks, a cart and orders on WhatsApp.',
     icon: '🍽️',
     config: {
+      stock: {'hero': 'restaurant/hero.webp', 'cats': {}},
       business: base({
         name: 'Spice Route',
         tagline: 'Home-style food, cooked fresh',
@@ -177,6 +184,7 @@ export const TEMPLATES = {
     blurb: 'Cakes, pastries and breads, with custom-cake orders on WhatsApp.',
     icon: '🎂',
     config: {
+      stock: {'hero': 'bakery/hero.webp', 'cats': {'Cakes': 'bakery/cat-cakes.webp'}},
       business: base({
         name: 'Sweet Crumbs',
         tagline: 'Baked fresh every morning',
@@ -209,6 +217,7 @@ export const TEMPLATES = {
     blurb: 'Health and wellness products, with a clean, trustworthy look.',
     icon: '💊',
     config: {
+      stock: {'hero': 'pharmacy/hero.webp', 'cats': {'Hygiene': 'pharmacy/cat-hygiene.webp'}},
       business: base({
         name: 'CareWell Pharmacy',
         tagline: 'Your neighbourhood health store',
@@ -240,6 +249,7 @@ export const TEMPLATES = {
     blurb: 'A refined, serif look for rings, necklaces and gifts.',
     icon: '💍',
     config: {
+      stock: {'hero': 'jewellery/hero.webp', 'cats': {'Rings': 'jewellery/cat-rings.webp', 'Earrings': 'jewellery/cat-earrings.webp', 'Silver': 'jewellery/cat-silver.webp', 'Necklaces': 'jewellery/cat-necklaces.webp'}},
       business: base({
         name: 'Aarna Jewels',
         tagline: 'Fine jewellery for every occasion',
@@ -270,6 +280,7 @@ export const TEMPLATES = {
     blurb: 'Furniture, lighting and decor, with a calm, premium look.',
     icon: '🛋️',
     config: {
+      stock: {'hero': 'decor/hero.webp', 'cats': {'Living room': 'decor/cat-living-room.webp'}},
       business: base({
         name: 'Hearth & Home',
         tagline: 'Furniture and decor for living well',
@@ -300,6 +311,7 @@ export const TEMPLATES = {
     blurb: 'Books, notebooks and school supplies, with offers and ratings.',
     icon: '📚',
     config: {
+      stock: {'hero': 'books/hero.webp', 'cats': {'Books': 'books/cat-books.webp', 'Notebooks': 'books/cat-notebooks.webp', 'Bags': 'books/cat-bags.webp'}},
       business: base({
         name: 'Page Turner',
         tagline: 'Books, notebooks and everything for school',
@@ -330,6 +342,7 @@ export const TEMPLATES = {
     blurb: 'Food, toys and care for dogs and cats, in a friendly style.',
     icon: '🐶',
     config: {
+      stock: {'hero': 'pets/hero.webp', 'cats': {'Dogs': 'pets/cat-dogs.webp', 'Aquarium': 'pets/cat-aquarium.webp'}},
       business: base({
         name: 'Happy Paws',
         tagline: 'Everything your pet needs',
@@ -360,6 +373,7 @@ export const TEMPLATES = {
     blurb: 'Bouquets, plants and gifts with a soft, elegant look.',
     icon: '💐',
     config: {
+      stock: {'hero': 'florist/hero.webp', 'cats': {'Bouquets': 'florist/cat-bouquets.webp'}},
       business: base({
         name: 'Petal & Stem',
         tagline: 'Fresh flowers for every moment',
@@ -389,6 +403,7 @@ export const TEMPLATES = {
     blurb: 'A simple page for a salon, tutor or clinic: what you offer, prices and how to book.',
     icon: '💇',
     config: {
+      stock: {'hero': 'business/hero.webp', 'cats': {}},
       business: base({
         name: 'Glow Studio',
         tagline: 'Hair, skin and beauty, by appointment',
@@ -416,6 +431,7 @@ export const TEMPLATES = {
     blurb: 'Phone, appliance or vehicle repairs: services with prices and a booking button.',
     icon: '🛠️',
     config: {
+      stock: {'hero': 'repair/hero.webp', 'cats': {}},
       business: base({
         name: 'QuickFix Care',
         tagline: 'Fast, honest repairs',

@@ -1,7 +1,7 @@
 // doIT Studio: the page. Everything runs in the browser; nothing is uploaded. All text a visitor
 // types, or reads from a zip they open, is put on the page with textContent, never innerHTML.
 
-import { TEMPLATES, fromTemplate, normalize, slug, MAX_ITEMS } from './templates.js'
+import { TEMPLATES, fromTemplate, normalize, slug, MAX_ITEMS, stockFiles } from './templates.js'
 import { buildProject, mimeFor } from './generate.js'
 import { openProject, saveProject } from './project.js'
 import { itemsFromCsv } from './csv.js'
@@ -83,10 +83,22 @@ for (const t of Object.values(TEMPLATES)) {
         {
           type: 'button',
           class: 'tcard',
-          onClick: () => {
+          onClick: async () => {
             if (state.dirty && !confirm('Start over? Changes you have not downloaded will be lost.')) return
             say('')
-            startProject(fromTemplate(t.id))
+            const cfg = fromTemplate(t.id)
+            const images = new Map()
+            for (const f of stockFiles(t.id)) {
+              try {
+                const res = await fetch(f.url)
+                if (res.ok) images.set(f.path, new Uint8Array(await res.arrayBuffer()))
+              } catch {
+                /* offline: the template works without its photos */
+              }
+            }
+            if (cfg.business.hero && !images.has(cfg.business.hero)) cfg.business.hero = ''
+            for (const [k, p] of Object.entries(cfg.business.catImages)) if (!images.has(p)) delete cfg.business.catImages[k]
+            startProject(cfg, images)
           }
         },
         h('span', { class: 'icon', 'aria-hidden': 'true' }, t.icon),
@@ -349,6 +361,26 @@ function renderPanel() {
   panel.append(...{ shop: shopPanel, items: itemsPanel, ordering: orderingPanel }[state.tab]())
 }
 
+function categoryPhotos(b) {
+  const names = [...new Set(state.config.items.map((i) => i.category).filter(Boolean))]
+  if (names.length < 3 || b.layout !== 'store') return []
+  return [
+    h('p', { class: 'muted' }, 'Category pictures (shown as round tiles on the front page)'),
+    ...names.slice(0, 12).map((name) =>
+      field(
+        name,
+        pictureControl({
+          current: () => b.catImages[name] ?? '',
+          max: 360,
+          stem: () => 'cat-' + slug(name, 'category'),
+          set: (p) => (p ? (b.catImages[name] = p) : delete b.catImages[name]),
+          label: 'Picture for ' + name
+        })
+      )
+    )
+  ]
+}
+
 function perkFields(b) {
   while (b.perks.length < 4) b.perks.push('')
   return [0, 1, 2, 3].map((i) => field(i === 0 ? 'Promises under the banner' : '', text(b.perks, i, { maxlength: 60, placeholder: ['Free delivery', 'Easy returns', 'Pay on delivery', 'Genuine products'][i] })))
@@ -374,6 +406,12 @@ function shopPanel() {
     ),
     h('div', { class: 'row' }, field('Colour', text(b, 'color', { type: 'color' })), field('Currency', text(b, 'currency', { maxlength: 4, list: 'currencies' }))),
     h('datalist', { id: 'currencies' }, ['₹', '$', '€', '£', 'Rs'].map((c) => h('option', { value: c }))),
+    field(
+      'Banner photo',
+      pictureControl({ current: () => b.hero, max: 1400, stem: () => 'hero', set: (p) => (b.hero = p), label: 'Banner photo' }),
+      'A wide picture behind the headline on the front page.'
+    ),
+    ...categoryPhotos(b),
     field('About', area(b, 'about', 4)),
     ...perkFields(b),
     h('hr'),

@@ -24,6 +24,16 @@ function rating(v) {
   return Number.isFinite(n) && n > 0 && n <= 5 ? Math.round(n * 10) / 10 : 0
 }
 
+function catImages(v) {
+  const out = {}
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return out
+  for (const [name, path] of Object.entries(v).slice(0, 24)) {
+    const key = str(name, 40)
+    if (key && validImagePath(path)) out[key] = path
+  }
+  return out
+}
+
 function money(v) {
   const n = Number(v)
   return Number.isFinite(n) && n >= 0 && n < 1e9 ? Math.round(n * 100) / 100 : 0
@@ -89,6 +99,8 @@ export function normalize(input) {
       style: STYLES.includes(b.style) ? b.style : 'modern',
       about: str(b.about, 600),
       logo: validImagePath(b.logo) ? b.logo : '',
+      hero: validImagePath(b.hero) ? b.hero : '',
+      catImages: catImages(b.catImages),
       color: /^#[0-9a-fA-F]{6}$/.test(b.color) ? b.color.toLowerCase() : DEFAULT_COLOR,
       currency: str(b.currency, 4) || '₹',
       phone: str(b.phone, 24).replace(/[^0-9+()\- ]/g, ''),
@@ -113,7 +125,7 @@ export function fromTemplate(id) {
   const cfg = t.config
   return normalize({
     template: id,
-    business: { ...cfg.business, phone: '', whatsapp: '', email: '' },
+    business: { ...cfg.business, ...stockPaths(cfg.stock), phone: '', whatsapp: '', email: '' },
     ordering: cfg.ordering,
     items: cfg.items.map(([name, price, category, unit, description, badge, emoji, mrp], i) => ({
       id: slug(name, 'item-' + (i + 1)),
@@ -127,4 +139,23 @@ export function fromTemplate(id) {
       emoji
     }))
   })
+}
+
+/** A template's stock photos -> the project paths they get once copied into the project. */
+function stockPaths(stock) {
+  if (!stock) return {}
+  const catImages = {}
+  for (const name of Object.keys(stock.cats ?? {})) catImages[name] = 'assets/cat-' + slug(name, 'category') + '.webp'
+  return { hero: stock.hero ? 'assets/hero.webp' : '', catImages }
+}
+
+/** [{ path, url }]: where each stock photo of a template lives, to copy into a new project. */
+export function stockFiles(id) {
+  const stock = TEMPLATES[id]?.config.stock
+  if (!stock) return []
+  const paths = stockPaths(stock)
+  const files = []
+  if (stock.hero) files.push({ path: paths.hero, url: 'stock/' + stock.hero })
+  for (const [name, file] of Object.entries(stock.cats ?? {})) files.push({ path: paths.catImages[name], url: 'stock/' + file })
+  return files
 }

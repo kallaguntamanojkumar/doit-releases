@@ -113,6 +113,10 @@ export const APP_JS = String.raw`(function () {
   });
   $('perks').hidden = !(S.perks && S.perks.length);
   var art = $('hero-art');
+  if (S.hero) {
+    var hb = $('hero-bg'); hb.src = S.hero; hb.alt = ''; hb.hidden = false;
+    $('hero').classList.add('has-photo');
+  }
   var shown = S.items.filter(function (it) { return it.image || it.emoji; }).slice(0, 3);
   shown.forEach(function (it, i) {
     var b = el('div', 'art art' + (i + 1));
@@ -120,7 +124,7 @@ export const APP_JS = String.raw`(function () {
     else b.appendChild(el('span', '', it.emoji));
     art.appendChild(b);
   });
-  art.hidden = !shown.length;
+  art.hidden = !shown.length || !!S.hero;
   $('hero-cta').hidden = layout === 'services';
   $('hero-cta').textContent = layout === 'menu' ? 'See the menu' : 'Shop now';
 
@@ -158,7 +162,9 @@ export const APP_JS = String.raw`(function () {
       var t = el('button', 'tile');
       t.type = 'button';
       var pic = el('span', 'tile-pic');
-      if (first.image) { var ti = el('img'); ti.src = first.image; ti.alt = ''; ti.loading = 'lazy'; pic.appendChild(ti); }
+      var cp = (S.catImages || {})[c];
+      if (cp) { var ci = el('img'); ci.src = cp; ci.alt = ''; ci.loading = 'lazy'; pic.appendChild(ci); }
+      else if (first.image) { var ti = el('img'); ti.src = first.image; ti.alt = ''; ti.loading = 'lazy'; pic.appendChild(ti); }
       else pic.appendChild(el('span', '', first.emoji || c.charAt(0)));
       t.appendChild(pic);
       t.appendChild(el('strong', '', c));
@@ -458,6 +464,11 @@ header.top { background: #fff; position: sticky; top: 0; z-index: 8; box-shadow:
 .hero { background: linear-gradient(120deg, var(--brand) 0%, var(--brand-deep) 100%); color: var(--on-brand); position: relative; overflow: hidden; }
 .hero::before { content: ''; position: absolute; width: 520px; height: 520px; border-radius: 50%; right: -120px; top: -200px; background: radial-gradient(circle, rgba(255,255,255,.22), transparent 65%); }
 .hero::after { content: ''; position: absolute; width: 360px; height: 360px; border-radius: 50%; left: 30%; bottom: -230px; background: radial-gradient(circle, rgba(255,255,255,.14), transparent 65%); }
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero.has-photo::before { inset: 0; width: auto; height: auto; border-radius: 0; right: 0; top: 0; background: linear-gradient(95deg, color-mix(in srgb, var(--brand-deep) 92%, #000) 0%, color-mix(in srgb, var(--brand-deep) 70%, transparent) 48%, rgba(0,0,0,.08) 100%); z-index: 1; }
+.hero.has-photo::after { display: none; }
+.hero.has-photo .hero-in { grid-template-columns: minmax(0, 640px); padding-top: 84px; padding-bottom: 84px; }
+.hero.has-photo .sub { opacity: .95; }
 .hero-in { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 24px; padding-top: 52px; padding-bottom: 52px; position: relative; z-index: 1; }
 .eyebrow { margin: 0 0 10px; font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; opacity: .85; font-weight: 700; }
 .hero h1 { margin: 0 0 12px; font-size: clamp(2rem, 4.6vw, 3.3rem); line-height: 1.08; letter-spacing: -.025em; font-weight: 800; }
@@ -690,6 +701,7 @@ ${csp ? `<meta http-equiv="Content-Security-Policy" content="default-src 'self';
 </header>
 <main id="shop">
   <section class="hero" id="hero">
+    <img class="hero-bg" id="hero-bg" hidden alt="" width="1200" height="600">
     <div class="wrap hero-in">
       <div class="hero-copy">
         <p class="eyebrow" id="tagline"></p>
