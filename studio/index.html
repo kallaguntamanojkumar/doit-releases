@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' blob:; style-src 'self' blob:; img-src 'self' data: blob:; frame-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>doIT Studio · Make a website for your shop, then deploy it</title>
+    <meta
+      name="description"
+      content="Pick a template for a grocery store, spare parts shop, restaurant menu or small business, make it yours in the browser, and download the whole project with a Dockerfile, ready to deploy with doIT."
+    />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="studio.css" />
+    <script type="module" src="studio.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href="../" aria-label="doIT home"><img src="../mark.svg" width="20" height="20" alt="" /> doIT <span class="muted">Studio</span></a>
+      <nav class="bar-actions" id="bar-actions" hidden>
+        <button type="button" class="btn ghost" id="back">← Templates</button>
+        <label class="btn ghost" for="open-file-edit">Open a project</label>
+        <input id="open-file-edit" class="file" type="file" accept=".zip,application/zip" />
+        <button type="button" class="btn primary" id="download">Download project</button>
+      </nav>
+    </header>
+
+    <p id="status" class="status" role="status" hidden></p>
+
+    <noscript><p class="status error">Studio needs JavaScript. Nothing you make here is sent anywhere: it all runs in your browser.</p></noscript>
+
+    <main id="start" class="wrap">
+      <h1>Make a website for your shop</h1>
+      <p class="lede">
+        Pick a template, add your items and details, and download the whole project. It comes with a Dockerfile, so the
+        <a href="../#download">doIT app</a> can build it into an image and deploy it to your own AWS account.
+        Everything happens in your browser, and nothing is uploaded.
+      </p>
+      <ul class="templates" id="templates"></ul>
+      <section class="open" id="drop">
+        <div>
+          <h2>Already made one?</h2>
+          <p>Open the project zip you downloaded from here, change anything, and download it again.</p>
+        </div>
+        <label class="btn" for="open-file">Open a project</label>
+        <input id="open-file" class="file" type="file" accept=".zip,application/zip" />
+      </section>
+    </main>
+
+    <main id="edit" class="editor" hidden>
+      <section class="panel" aria-label="Your website">
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <div class="panel-body" id="panel"></div>
+      </section>
+      <section class="preview" aria-label="Preview">
+        <div class="preview-bar">
+          <span class="muted">Preview</span>
+          <span class="seg" role="group" aria-label="Preview size">
+            <button type="button" id="size-phone" aria-pressed="true">Phone</button>
+            <button type="button" id="size-wide" aria-pressed="false">Wide</button>
+          </span>
+        </div>
+        <div class="frame-wrap" id="frame-wrap" data-size="phone">
+          <iframe
+            id="frame"
+            title="Preview of your website"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+          ></iframe>
+        </div>
+      </section>
+    </main>
+
+    <section id="next" class="next" hidden>
+      <div class="wrap">
+        <h2>Your project is downloaded. Next:</h2>
+        <ol>
+          <li>Unzip it.</li>
+          <li>In the doIT app, open <strong>Images</strong>, choose the folder and build the image. The Dockerfile is already inside.</li>
+          <li>Use <strong>Deploy this image</strong> to put it on your AWS account.</li>
+          <li>To change something later, come back here and open the zip.</li>
+        </ol>
+        <button type="button" class="btn ghost" id="next-close">Close</button>
+      </div>
+    </section>
+  </body>
+</html>
