@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' blob:; style-src 'self' blob:; img-src 'self' data: blob:; frame-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'"
+      content="default-src 'self'; script-src 'self' blob:; style-src 'self' blob:; img-src 'self' data: blob:; frame-src blob:; connect-src 'self' https://api.doit4u.in; base-uri 'none'; form-action 'none'"
     />
     <title>doIT Studio · Make a website for your shop, then deploy it</title>
     <meta
@@ -20,10 +20,12 @@
   <body>
     <header class="bar">
       <a class="brand" href="../" aria-label="doIT home"><img src="../mark.svg" width="20" height="20" alt="" /> doIT <span class="muted">Studio</span></a>
+      <div class="account" id="account" hidden></div>
       <nav class="bar-actions" id="bar-actions" hidden>
         <button type="button" class="btn ghost" id="back">← Templates</button>
         <label class="btn ghost" for="open-file-edit">Open a project</label>
         <input id="open-file-edit" class="file" type="file" accept=".zip,application/zip" />
+        <button type="button" class="btn" id="save-online" hidden>Save online</button>
         <button type="button" class="btn primary" id="download">Download project</button>
       </nav>
     </header>
@@ -40,6 +42,11 @@
         Everything happens in your browser, and nothing is uploaded.
       </p>
       <ul class="templates" id="templates"></ul>
+      <section class="mine" id="mine" hidden>
+        <h2>Your saved projects</h2>
+        <ul class="saved" id="saved"></ul>
+        <p class="muted" id="saved-empty" hidden>Nothing saved yet. Make a website, then choose <strong>Save online</strong>.</p>
+      </section>
       <section class="open" id="drop">
         <div>
           <h2>Already made one?</h2>

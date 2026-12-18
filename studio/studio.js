@@ -6,6 +6,7 @@ import { buildProject, mimeFor } from './generate.js'
 import { openProject, saveProject } from './project.js'
 import { itemsFromCsv } from './csv.js'
 import { LIMITS } from './zip.js'
+import * as auth from './auth.js'
 
 const $ = (id) => document.getElementById(id)
 
@@ -29,7 +30,8 @@ const state = {
   tab: 'shop',
   dirty: false,
   openItems: new Set(),
-  nextId: 1
+  nextId: 1,
+  cloudId: null // the saved project being edited, when it came from or went to the account
 }
 
 // ---------- status ----------
@@ -50,17 +52,21 @@ function show(view) {
     state.config = null
     state.images = new Map()
     state.dirty = false
+    state.cloudId = null
     say('')
+    renderSaved()
   }
 }
 
-function startProject(config, images = new Map()) {
+function startProject(config, images = new Map(), cloudId = null) {
+  state.cloudId = cloudId
   state.config = config
   state.images = images
   state.dirty = false
   state.tab = 'shop'
   state.openItems = new Set()
   show('edit')
+  $('save-online').hidden = !auth.session()
   renderTabs()
   renderPanel()
   refreshPreview()
@@ -557,3 +563,141 @@ function orderingPanel() {
     rest
   ]
 }
+
+
+// ---------- account: sign in, and projects saved online ----------
+const account = $('account')
+let menuOpen = false
+
+function renderAccount() {
+  const providers = auth.providers()
+  account.textContent = ''
+  account.hidden = providers.length === 0
+  if (!providers.length) return
+  const s = auth.session()
+  if (s) {
+    account.append(
+      h('span', { class: 'who' }, s.user.name || s.user.email),
+      h('button', { type: 'button', class: 'btn small ghost', onClick: () => { auth.signOut(); refreshAccount() } }, 'Sign out')
+    )
+    return
+  }
+  account.append(h('button', { type: 'button', class: 'btn small', 'aria-expanded': String(menuOpen), onClick: () => { menuOpen = !menuOpen; renderAccount() } }, 'Sign in'))
+  if (menuOpen) {
+    account.append(
+      h(
+        'div',
+        { class: 'menu', role: 'menu' },
+        providers.map((p) =>
+          h('button', { type: 'button', class: 'btn', role: 'menuitem', onClick: () => signIn(p) }, 'Continue with ' + auth.PROVIDER_NAMES[p])
+        ),
+        h('small', { class: 'muted' }, 'Signing in lets you save projects online. Downloading never needs it.')
+      )
+    )
+  }
+}
+
+function signIn(provider) {
+  menuOpen = false
+  const how = auth.startSignIn(provider)
+  if (how === 'popup') say('Finish signing in in the window that opened.')
+  renderAccount()
+}
+
+function refreshAccount() {
+  menuOpen = false
+  renderAccount()
+  $('save-online').hidden = !auth.session() || $('edit').hidden
+  renderSaved()
+}
+auth.onSessionChange(() => {
+  say(auth.session() ? 'Signed in.' : '')
+  refreshAccount()
+})
+
+async function renderSaved() {
+  const box = $('mine')
+  const s = auth.session()
+  box.hidden = !s || !auth.providers().length
+  if (box.hidden) return
+  const list = $('saved')
+  try {
+    const projects = await auth.listProjects()
+    list.textContent = ''
+    $('saved-empty').hidden = projects.length > 0
+    for (const p of projects) {
+      list.append(
+        h(
+          'li',
+          {},
+          h('span', { class: 'name' }, p.name),
+          h('span', { class: 'muted' }, new Date(p.updatedAt * 1000).toLocaleDateString()),
+          h('button', { type: 'button', class: 'btn small', onClick: () => openSaved(p.id) }, 'Open'),
+          h(
+            'button',
+            {
+              type: 'button',
+              class: 'btn small ghost danger',
+              onClick: async () => {
+                if (!confirm(`Delete “${p.name}” from your account? The zips you downloaded are not affected.`)) return
+                try {
+                  await auth.deleteProjectOnline(p.id)
+                  renderSaved()
+                } catch (err) {
+                  say(err.message, true)
+                }
+              }
+            },
+            'Delete'
+          )
+        )
+      )
+    }
+  } catch (err) {
+    if (!auth.session()) return refreshAccount()
+    say(err.message, true)
+  }
+}
+
+async function openSaved(id) {
+  if (state.dirty && !confirm('Open another project? Changes you have not saved will be lost.')) return
+  try {
+    say('Opening…')
+    const { config, images, warnings } = await openProject(await auth.loadProject(id))
+    startProject(config, images, id)
+    say(warnings.length ? warnings.join(' ') : 'Opened from your account.', warnings.length > 0)
+  } catch (err) {
+    say(err.message || 'That project could not be opened.', true)
+  }
+}
+
+$('save-online').addEventListener('click', async () => {
+  if (!auth.session()) return say('Sign in to save online.', true)
+  try {
+    say('Saving…')
+    const bytes = saveProject(state.config, state.images)
+    state.cloudId ??= auth.newProjectId()
+    await auth.saveProjectOnline(state.cloudId, state.config.business.name, state.config.template, bytes)
+    state.dirty = false
+    say('Saved to your account. Open it from the templates page whenever you like.')
+  } catch (err) {
+    say(err.message || 'It could not be saved. Download the zip instead.', true)
+  }
+})
+
+// Back from Google or GitHub: finish the sign-in. In the small sign-in window, that is all it is for.
+auth
+  .finishSignIn()
+  .then((done) => {
+    if (done?.popup) {
+      document.body.textContent = 'You are signed in. You can close this window.'
+      window.close()
+    } else if (done) say('Signed in.')
+  })
+  .catch((err) => {
+    if (err.popup) document.body.textContent = err.message + ' You can close this window.'
+    else say(err.message, true)
+  })
+  .finally(() => {
+    if (window.name !== 'doit-signin') refreshAccount()
+  })
