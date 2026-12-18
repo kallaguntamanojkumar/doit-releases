@@ -33,7 +33,7 @@ export function parseCsv(text) {
   return rows.filter((r) => r.some((f) => f.trim() !== ''))
 }
 
-const COLUMNS = ['name', 'price', 'category', 'unit', 'description', 'badge']
+const COLUMNS = ['name', 'price', 'category', 'unit', 'description', 'badge', 'mrp']
 
 /** -> { items: [{name, price, category, unit, description, badge}], skipped: number } */
 export function itemsFromCsv(text) {
@@ -49,7 +49,7 @@ export function itemsFromCsv(text) {
       continue
     }
     const item = {}
-    COLUMNS.forEach((key, i) => (item[key] = key === 'price' ? price : cell(i)))
+    COLUMNS.forEach((key, i) => (item[key] = key === 'price' ? price : key === 'mrp' ? Number(cell(i).replace(/[^0-9.]/g, '')) || 0 : cell(i)))
     items.push(item)
   }
   return { items, skipped }

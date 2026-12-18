@@ -282,6 +282,11 @@ function text(obj, key, { type = 'text', ...rest } = {}) {
     }
   })
 }
+function choose(obj, key, options) {
+  const sel = h('select', { onChange: (e) => { obj[key] = e.target.value; changed() } }, options.map(([v, label]) => h('option', { value: v }, label)))
+  sel.value = obj[key]
+  return sel
+}
 function area(obj, key, rows = 3) {
   return h('textarea', {
     rows,
@@ -344,12 +349,25 @@ function renderPanel() {
   panel.append(...{ shop: shopPanel, items: itemsPanel, ordering: orderingPanel }[state.tab]())
 }
 
+function perkFields(b) {
+  while (b.perks.length < 4) b.perks.push('')
+  return [0, 1, 2, 3].map((i) => field(i === 0 ? 'Promises under the banner' : '', text(b.perks, i, { maxlength: 60, placeholder: ['Free delivery', 'Easy returns', 'Pay on delivery', 'Genuine products'][i] })))
+}
+
 function shopPanel() {
   const b = state.config.business
   return [
     field('Shop name', text(b, 'name', { maxlength: 60 })),
     field('Tagline', text(b, 'tagline', { maxlength: 120 }), 'One line under the name.'),
     field('Heading above the list', text(b, 'heading', { maxlength: 60 })),
+    field('Banner headline', text(b, 'banner', { maxlength: 80 }), 'The big line on the front page.'),
+    field('Offer strip', text(b, 'offer', { maxlength: 100, placeholder: 'Free delivery above ₹499' }), 'A thin bar at the very top. Leave empty to hide it.'),
+    h(
+      'div',
+      { class: 'row' },
+      field('Layout', choose(b, 'layout', [['store', 'Online store (photo cards)'], ['menu', 'Menu list (food)'], ['services', 'Services (booking)']])),
+      field('Style', choose(b, 'style', [['modern', 'Modern'], ['elegant', 'Elegant (serif)'], ['bold', 'Bold (dark header)']]))
+    ),
     field(
       'Logo',
       pictureControl({ current: () => b.logo, max: 256, stem: () => 'logo', set: (p) => (b.logo = p), label: 'Logo picture' })
@@ -357,6 +375,7 @@ function shopPanel() {
     h('div', { class: 'row' }, field('Colour', text(b, 'color', { type: 'color' })), field('Currency', text(b, 'currency', { maxlength: 4, list: 'currencies' }))),
     h('datalist', { id: 'currencies' }, ['₹', '$', '€', '£', 'Rs'].map((c) => h('option', { value: c }))),
     field('About', area(b, 'about', 4)),
+    ...perkFields(b),
     h('hr'),
     field('WhatsApp number', text(b, 'whatsapp', { type: 'tel', inputmode: 'numeric' }), 'With the country code and no + or spaces, such as 919876543210. Orders are sent here.'),
     field('Phone', text(b, 'phone', { type: 'tel' })),
@@ -373,7 +392,7 @@ function newItem() {
   let n = cfg.items.length + 1
   let id = 'item-' + n
   while (cfg.items.some((i) => i.id === id)) id = 'item-' + ++n
-  return { id, name: 'New item', price: 0, unit: '', category: last?.category ?? '', description: '', badge: '', emoji: '', image: '', available: true }
+  return { id, name: 'New item', price: 0, mrp: 0, rating: 0, unit: '', category: last?.category ?? '', description: '', badge: '', emoji: '', image: '', available: true }
 }
 
 function itemsPanel() {
@@ -389,7 +408,7 @@ function itemsPanel() {
   const importBox = h('div', { class: 'import-box', hidden: true })
   const paste = h('textarea', { rows: 6, placeholder: 'Rice,120,Staples,1 kg,Long grain,\nDal,150,Staples,1 kg,,' })
   importBox.append(
-    h('p', { class: 'muted' }, 'One item per line: name, price, category, unit, description, badge. Paste straight from a spreadsheet, or choose a CSV file.'),
+    h('p', { class: 'muted' }, 'One item per line: name, price, category, unit, description, badge, original price. Paste straight from a spreadsheet, or choose a CSV file.'),
     paste,
     h(
       'div',
@@ -456,6 +475,12 @@ function itemsPanel() {
           { class: 'row' },
           field('Price', h('input', { type: 'number', min: 0, step: 'any', value: it.price, onInput: (e) => { it.price = Number(e.target.value) || 0; changed() } })),
           field('Per', text(it, 'unit', { maxlength: 24, placeholder: '1 kg, plate, from' }))
+        ),
+        h(
+          'div',
+          { class: 'row' },
+          field('Original price (MRP)', h('input', { type: 'number', min: 0, step: 'any', value: it.mrp || '', placeholder: 'Shown crossed out', onInput: (e) => { it.mrp = Number(e.target.value) || 0; changed() } }), 'Higher than the price to show a discount.'),
+          field('Rating (0 to 5)', h('input', { type: 'number', min: 0, max: 5, step: 0.1, value: it.rating || '', placeholder: 'Leave empty for none', onInput: (e) => { it.rating = Number(e.target.value) || 0; changed() } }))
         ),
         h(
           'div',
