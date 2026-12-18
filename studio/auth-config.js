@@ -5,7 +5,7 @@ export const AUTH = {
   apiBase: 'https://api.doit4u.in',
   // Google Cloud Console > APIs & Services > Credentials > OAuth client ID > Web application.
   // Authorised redirect URIs: https://doit4u.in/studio/ (and http://localhost:8080/studio/ to test).
-  googleClientId: '',
+  googleClientId: '948021022082-5cborl1ep7drcdjbs9ltp320igvhspki.apps.googleusercontent.com',
   // GitHub > Settings > Developer settings > OAuth Apps. Callback URL: https://doit4u.in/studio/
-  githubClientId: ''
+  githubClientId: 'Ov23liQ53uSSOTYmfO5F'
 }
