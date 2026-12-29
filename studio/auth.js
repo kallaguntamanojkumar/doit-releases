@@ -126,6 +126,12 @@ export async function finishSignIn() {
   return { popup }
 }
 
+/** Whether this person may use Studio, and the order they are paying for, if any. */
+export const studioAccess = () => api('/v1/studio/access', { token: session()?.token })
+export const orderStudio = () => api('/v1/studio/order', { method: 'POST', token: session()?.token })
+export const reportPaid = () => api('/v1/studio/order/paid', { method: 'POST', token: session()?.token })
+export const linkLicence = (key) => api('/v1/studio/link', { method: 'POST', token: session()?.token, body: { key } })
+
 export async function listProjects() {
   return (await api('/v1/studio/projects', { token: session()?.token })).projects
 }

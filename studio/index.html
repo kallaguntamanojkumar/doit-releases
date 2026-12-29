@@ -23,7 +23,7 @@
       <div class="account" id="account" hidden></div>
       <nav class="bar-actions" id="bar-actions" hidden>
         <button type="button" class="btn ghost" id="back">← Templates</button>
-        <label class="btn ghost" for="open-file-edit">Open a project</label>
+        <label class="btn ghost" id="open-edit-label" for="open-file-edit">Open a project</label>
         <input id="open-file-edit" class="file" type="file" accept=".zip,application/zip" />
         <button type="button" class="btn" id="save-online" hidden>Save online</button>
         <button type="button" class="btn primary" id="download">Download project</button>
@@ -32,21 +32,23 @@
 
     <p id="status" class="status" role="status" hidden></p>
 
-    <noscript><p class="status error">Studio needs JavaScript. Nothing you make here is sent anywhere: it all runs in your browser.</p></noscript>
+    <noscript><p class="status error">Studio needs JavaScript.</p></noscript>
 
     <main id="start" class="wrap">
       <h1>Make a website for your shop</h1>
       <p class="lede">
         Pick a template, add your items and details, and download the whole project. It comes with a Dockerfile, so the
         <a href="../#download">doIT app</a> can build it into an image and deploy it to your own AWS account.
-        Everything happens in your browser, and nothing is uploaded.
+        Look at any template first. Studio is <strong>₹9 a year</strong>, and included in every doIT plan.
       </p>
-      <ul class="templates" id="templates"></ul>
+      <section class="gate" id="plan" aria-label="Your Studio plan" aria-live="polite"></section>
       <section class="mine" id="mine" hidden>
         <h2>Your saved projects</h2>
         <ul class="saved" id="saved"></ul>
         <p class="muted" id="saved-empty" hidden>Nothing saved yet. Make a website, then choose <strong>Save online</strong>.</p>
       </section>
+      <h2 class="pick">Templates</h2>
+      <ul class="templates" id="templates"></ul>
       <section class="open" id="drop">
         <div>
           <h2>Already made one?</h2>

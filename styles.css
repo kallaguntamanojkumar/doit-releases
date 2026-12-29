@@ -216,6 +216,55 @@ code.block {
   background: var(--primary-hover);
 }
 
+/* ---- Studio, picked out in the header, the hero and its own section ---- */
+.nav nav a.nav-studio {
+  color: var(--text);
+  font-weight: 600;
+}
+.nav-new {
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--primary);
+  border-radius: 999px;
+  padding: 2px 7px;
+  margin-left: 3px;
+}
+.studio-pill {
+  margin: 0 0 26px;
+}
+.studio-pill a {
+  display: inline-block;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 1.4;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(59, 130, 246, 0.6);
+  background: rgba(59, 130, 246, 0.16);
+  transition: background 0.2s;
+}
+.studio-pill a:hover {
+  background: rgba(59, 130, 246, 0.28);
+}
+.studio-pill strong {
+  margin-right: 6px;
+}
+.studio-cta {
+  display: inline-block;
+  color: #fff;
+  background: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 13px 28px;
+  border-radius: 999px;
+  transition: background 0.2s;
+}
+.studio-cta:hover {
+  background: var(--primary-hover);
+}
+
 /* ---- Hero ---- */
 .hero {
   position: relative;

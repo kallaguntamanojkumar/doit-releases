@@ -29,7 +29,7 @@
           <a href="#tour">Tour</a>
           <a href="#how">How it works</a>
           <a href="#features">Features</a>
-          <a href="studio/">Studio</a>
+          <a class="nav-studio" href="studio/">Studio <span class="nav-new">New</span></a>
           <a href="#install">Install</a>
         </nav>
         <a class="nav-cta" href="#download">Download</a>
@@ -41,6 +41,9 @@
       <section class="hero" id="hero">
         <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="wrap hero-copy">
+          <p class="studio-pill" data-reveal>
+            <a href="studio/"><strong>doIT Studio</strong> Make a website for your shop, ₹9 a year <span aria-hidden="true">›</span></a>
+          </p>
           <p class="eyebrow" data-reveal>For macOS, Windows and Linux</p>
           <h1 class="display" data-reveal>
             Your AWS infrastructure.<br />
@@ -381,7 +384,8 @@
             Pick a template for a grocery store, spare parts shop, restaurant menu or small business, add your items, and download the whole
             project with its Dockerfile. Open the zip again whenever you want to change something. Then let doIT build and deploy it.
           </p>
-          <p class="more-links"><a class="more-link" href="studio/">Open the studio <span aria-hidden="true">›</span></a></p>
+          <p class="lede"><strong>₹9 a year</strong>, and included in every doIT plan. Look at every template before you pay.</p>
+          <p class="more-links"><a class="studio-cta" href="studio/">Open Studio</a></p>
         </div>
       </section>
 
@@ -417,6 +421,7 @@
             <article class="card" id="install-windows">
               <h3>Windows</h3>
               <ol>
+                <li>If your browser says to make sure you trust the download, open the <strong>…</strong> menu next to the file in Downloads, click <strong>Keep</strong>, then <strong>Show more</strong> and <strong>Keep anyway</strong>.</li>
                 <li>Run the <code>.exe</code> installer for your PC, 64-bit (x64), ARM64 or 32-bit, and choose where to install doIT.</li>
                 <li>If Microsoft Defender SmartScreen shows “Windows protected your PC”, click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
                 <li>Open doIT from the Start menu.</li>

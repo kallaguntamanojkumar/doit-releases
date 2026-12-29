@@ -1,5 +1,7 @@
-// doIT Studio: the page. Everything runs in the browser; nothing is uploaded. All text a visitor
-// types, or reads from a zip they open, is put on the page with textContent, never innerHTML.
+// doIT Studio: the page. Websites are made in the browser, and sent only when someone saves one
+// online. Editing and downloading need Studio (₹9 a year) or a doIT plan; anyone may look at the
+// templates. That check is for honest visitors, as this page's code is public; the server itself
+// enforces it for saving. All text a visitor types, or reads from a zip they open, is put on the page with textContent, never innerHTML.
 
 import { TEMPLATES, fromTemplate, normalize, slug, MAX_ITEMS, stockFiles } from './templates.js'
 import { buildProject, mimeFor } from './generate.js'
@@ -31,6 +33,7 @@ const state = {
   dirty: false,
   openItems: new Set(),
   nextId: 1,
+  locked: false, // looking at a website without Studio: the preview, with the price beside it
   cloudId: null // the saved project being edited, when it came from or went to the account
 }
 
@@ -49,6 +52,7 @@ function show(view) {
   $('bar-actions').hidden = view !== 'edit'
   $('next').hidden = true
   if (view === 'start') {
+    state.locked = false
     state.config = null
     state.images = new Map()
     state.dirty = false
@@ -66,10 +70,23 @@ function startProject(config, images = new Map(), cloudId = null) {
   state.tab = 'shop'
   state.openItems = new Set()
   show('edit')
-  $('save-online').hidden = !auth.session()
-  renderTabs()
-  renderPanel()
+  state.locked = !canEdit()
+  showEditor()
   refreshPreview()
+}
+
+// The editor, or the price in its place. Runs again when a payment is confirmed, so the website
+// being looked at opens for editing without losing it.
+function showEditor() {
+  $('tabs').hidden = state.locked
+  for (const id of ['download', 'open-edit-label']) $(id).hidden = state.locked
+  $('save-online').hidden = state.locked || !auth.session()
+  if (state.locked) {
+    $('panel').replaceChildren(h('section', { class: 'gate', 'aria-live': 'polite' }, gate()))
+  } else {
+    renderTabs()
+    renderPanel()
+  }
 }
 
 // ---------- start page ----------
@@ -122,7 +139,7 @@ async function openFile(file) {
   try {
     const { config, images, warnings } = await openProject(new Uint8Array(await file.arrayBuffer()))
     startProject(config, images)
-    say(warnings.length ? warnings.join(' ') : 'Project opened. Change anything, then download it again.', warnings.length > 0)
+    say(warnings.length ? warnings.join(' ') : state.locked ? '' : 'Project opened. Change anything, then download it again.', warnings.length > 0)
   } catch (err) {
     say(err instanceof Error ? err.message : 'That zip could not be opened.', true)
   }
@@ -149,15 +166,18 @@ document.addEventListener('drop', (e) => {
 })
 
 // ---------- downloading ----------
+function downloadZip(bytes, name) {
+  const url = URL.createObjectURL(new Blob([bytes], { type: 'application/zip' }))
+  const a = h('a', { href: url, download: slug(name) + '-website.zip' })
+  document.body.append(a)
+  a.click()
+  a.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 10_000)
+}
 $('download').addEventListener('click', () => {
+  if (state.locked) return
   try {
-    const bytes = saveProject(state.config, state.images)
-    const url = URL.createObjectURL(new Blob([bytes], { type: 'application/zip' }))
-    const a = h('a', { href: url, download: slug(state.config.business.name) + '-website.zip' })
-    document.body.append(a)
-    a.click()
-    a.remove()
-    setTimeout(() => URL.revokeObjectURL(url), 10_000)
+    downloadZip(saveProject(state.config, state.images), state.config.business.name)
     state.dirty = false
     say('')
     $('next').hidden = false
@@ -628,6 +648,145 @@ function orderingPanel() {
 }
 
 
+// ---------- Studio's plan: sign in, pay, wait for the owner to confirm ----------
+const RECHECK_MS = 30_000
+const plan = { state: 'signed-out', data: null, error: '', busy: false, keyOpen: false }
+let planCheck = 0
+
+const canEdit = () => plan.state === 'ready' && plan.data.allowed
+const longDate = (sec) => new Date(sec * 1000).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+
+function setPlan(change) {
+  const could = canEdit()
+  Object.assign(plan, change)
+  $('plan').replaceChildren(...gate().filter(Boolean))
+  if ($('edit').hidden) return
+  if (!could && canEdit() && state.locked) {
+    state.locked = false
+    showEditor()
+    say('Studio is open. This website is yours to change.')
+  } else if (state.locked) showEditor()
+}
+
+async function checkPlan({ quiet = false } = {}) {
+  const mine = ++planCheck
+  if (!auth.session()) return setPlan({ state: 'signed-out', data: null, error: '', busy: false, keyOpen: false })
+  if (!quiet) setPlan({ state: 'checking', error: '' })
+  try {
+    const data = await auth.studioAccess()
+    if (mine !== planCheck) return
+    // Redrawing for no reason would take the focus from whatever is being used.
+    if (quiet && JSON.stringify(data) === JSON.stringify(plan.data)) return
+    setPlan({ state: 'ready', data, error: '' })
+  } catch (err) {
+    if (mine !== planCheck) return
+    if (!auth.session()) return refreshAccount()
+    if (!quiet) setPlan({ state: 'failed', data: null, error: err.message })
+  }
+}
+
+// While the owner confirms a payment, look again now and then, and whenever the visitor returns.
+const waiting = () => plan.data?.order?.status === 'submitted' && !document.hidden
+setInterval(() => waiting() && checkPlan({ quiet: true }), RECHECK_MS)
+document.addEventListener('visibilitychange', () => waiting() && checkPlan({ quiet: true }))
+
+async function planAction(run) {
+  if (plan.busy) return
+  ++planCheck
+  setPlan({ busy: true, error: '' })
+  try {
+    setPlan({ state: 'ready', data: await run(), busy: false, keyOpen: false })
+    renderSaved()
+  } catch (err) {
+    plan.busy = false
+    if (!auth.session()) return refreshAccount()
+    setPlan({ error: err.message })
+  }
+}
+
+const providerButtons = () => auth.providers().map((p) => h('button', { type: 'button', class: 'btn primary', onClick: () => signIn(p) }, 'Continue with ' + auth.PROVIDER_NAMES[p]))
+const price = () => h('p', { class: 'price' }, h('strong', {}, '₹' + (plan.data?.price ?? 9)), ' a year')
+const included = () =>
+  h(
+    'ul',
+    { class: 'ticks' },
+    [
+      `All ${Object.keys(TEMPLATES).length} templates, with your items, prices and pictures`,
+      'Download the whole website, ready to deploy',
+      'Save up to 8 websites online',
+      'Buy the doIT app later and the ₹9 comes off your first order'
+    ].map((t) => h('li', {}, t))
+  )
+const problem = () => plan.error && h('p', { class: 'gate-error', role: 'alert' }, plan.error)
+
+function keyForm() {
+  if (!plan.keyOpen) {
+    return h(
+      'p',
+      { class: 'muted small' },
+      'Have a doIT plan under another email? ',
+      h('button', { type: 'button', class: 'link', onClick: () => { setPlan({ keyOpen: true, error: '' }); document.querySelector(state.locked ? '#panel input[name=key]' : '#plan input[name=key]')?.focus() } }, 'Enter your licence key')
+    )
+  }
+  const input = h('input', { type: 'text', name: 'key', placeholder: 'DOIT-XXXX-XXXX-XXXX-XXXX', autocomplete: 'off', spellcheck: 'false' })
+  const use = () => planAction(() => auth.linkLicence(input.value))
+  input.addEventListener('keydown', (e) => e.key === 'Enter' && use())
+  return h('div', { class: 'key-row' }, h('label', {}, h('span', { class: 'muted small' }, 'doIT licence key'), input), h('button', { type: 'button', class: 'btn', disabled: plan.busy, onClick: use }, 'Use this key'))
+}
+
+/** What stands between this visitor and the editor, or what they have. */
+function gate() {
+  const order = plan.data?.order
+  if (plan.state === 'signed-out') {
+    return [
+      h('h2', {}, state.locked ? 'Make this website yours' : 'Sign in to start'),
+      price(),
+      included(),
+      h('div', { class: 'gate-actions' }, providerButtons()),
+      h('p', { class: 'muted small' }, 'Have a doIT plan? Studio is included: sign in with the same email.')
+    ]
+  }
+  if (plan.state === 'checking') return [h('p', { class: 'muted' }, 'Checking your plan…')]
+  if (plan.state === 'failed') return [h('h2', {}, 'Your plan could not be checked'), problem(), h('div', { class: 'gate-actions' }, h('button', { type: 'button', class: 'btn', onClick: () => checkPlan() }, 'Try again'))]
+
+  if (order?.status === 'submitted') {
+    return [
+      h('h2', {}, 'Waiting for confirmation'),
+      h('p', {}, `We are checking your payment of ₹${order.amount}. This usually takes a few hours.`),
+      h('p', { class: 'muted' }, 'Studio opens here by itself, and you get an email. You can close this page.'),
+      h('p', { class: 'muted small' }, 'Order ' + order.orderId + '. Questions? ', h('a', { href: 'mailto:doit4u.support@gmail.com?subject=Studio%20order%20' + order.orderId }, 'doit4u.support@gmail.com'))
+    ]
+  }
+  if (order?.status === 'pending' && order.upiUri) {
+    return [
+      h('h2', {}, `Pay exactly ₹${order.amount}`),
+      h('p', { class: 'muted' }, 'Scan with any UPI app. It is a little under ₹9 so that we can tell your payment apart: please don’t change it.'),
+      h('img', { class: 'qr', src: order.qr, width: 220, height: 220, alt: `UPI QR code to pay ₹${order.amount} to ${order.payee}` }),
+      h('p', { class: 'phone-only' }, h('a', { class: 'btn', href: order.upiUri }, 'Open my UPI app')),
+      h('p', { class: 'muted small' }, 'To ', h('code', {}, order.payee)),
+      problem(),
+      h('div', { class: 'gate-actions' }, h('button', { type: 'button', class: 'btn primary', disabled: plan.busy, onClick: () => planAction(auth.reportPaid) }, plan.busy ? 'Sending…' : 'I’ve paid'))
+    ]
+  }
+  if (plan.data.allowed) {
+    const text = plan.data.via === 'plan' ? `Studio is included in your doIT ${plan.data.plan} plan.` : `Studio is yours until ${longDate(plan.data.until)}.`
+    return [
+      h('p', { class: 'have' }, text),
+      problem(),
+      plan.data.renew && h('div', { class: 'gate-actions' }, h('button', { type: 'button', class: 'btn', disabled: plan.busy, onClick: () => planAction(auth.orderStudio) }, `Renew for ₹${plan.data.price}`))
+    ]
+  }
+  return [
+    h('h2', {}, state.locked ? 'Make this website yours' : 'Get Studio'),
+    order?.status === 'rejected' && h('p', { class: 'gate-error' }, order.reason || 'Your last payment was not confirmed.'),
+    price(),
+    included(),
+    problem(),
+    h('div', { class: 'gate-actions' }, h('button', { type: 'button', class: 'btn primary', disabled: plan.busy, onClick: () => planAction(auth.orderStudio) }, plan.busy ? 'One moment…' : `Pay ₹${plan.data.price} by UPI`)),
+    keyForm()
+  ]
+}
+
 // ---------- account: sign in, and projects saved online ----------
 const account = $('account')
 let menuOpen = false
@@ -654,7 +813,7 @@ function renderAccount() {
         providers.map((p) =>
           h('button', { type: 'button', class: 'btn', role: 'menuitem', onClick: () => signIn(p) }, 'Continue with ' + auth.PROVIDER_NAMES[p])
         ),
-        h('small', { class: 'muted' }, 'Signing in lets you save projects online. Downloading never needs it.')
+        h('small', { class: 'muted' }, 'Studio is ₹9 a year, and included in every doIT plan.')
       )
     )
   }
@@ -670,8 +829,9 @@ function signIn(provider) {
 function refreshAccount() {
   menuOpen = false
   renderAccount()
-  $('save-online').hidden = !auth.session() || $('edit').hidden
+  $('save-online').hidden = !auth.session() || $('edit').hidden || state.locked
   renderSaved()
+  checkPlan()
 }
 auth.onSessionChange(() => {
   say(auth.session() ? 'Signed in.' : '')
@@ -696,6 +856,7 @@ async function renderSaved() {
           h('span', { class: 'name' }, p.name),
           h('span', { class: 'muted' }, new Date(p.updatedAt * 1000).toLocaleDateString()),
           h('button', { type: 'button', class: 'btn small', onClick: () => openSaved(p.id) }, 'Open'),
+          h('button', { type: 'button', class: 'btn small ghost', onClick: () => downloadSaved(p) }, 'Download'),
           h(
             'button',
             {
@@ -722,13 +883,24 @@ async function renderSaved() {
   }
 }
 
+// What someone saved stays theirs, with or without a current plan.
+async function downloadSaved(p) {
+  try {
+    say('Downloading…')
+    downloadZip(await auth.loadProject(p.id), p.name)
+    say('')
+  } catch (err) {
+    say(err.message || 'That project could not be downloaded.', true)
+  }
+}
+
 async function openSaved(id) {
   if (state.dirty && !confirm('Open another project? Changes you have not saved will be lost.')) return
   try {
     say('Opening…')
     const { config, images, warnings } = await openProject(await auth.loadProject(id))
     startProject(config, images, id)
-    say(warnings.length ? warnings.join(' ') : 'Opened from your account.', warnings.length > 0)
+    say(warnings.length ? warnings.join(' ') : state.locked ? '' : 'Opened from your account.', warnings.length > 0)
   } catch (err) {
     say(err.message || 'That project could not be opened.', true)
   }
