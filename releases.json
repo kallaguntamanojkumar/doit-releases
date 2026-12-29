@@ -1,133 +1,133 @@
 {
   "product": "doIT",
-  "version": "0.2.3",
-  "releasedAt": "2026-12-28",
+  "version": "0.2.4",
+  "releasedAt": "2026-12-29",
   "files": [
     {
       "platform": "mac",
       "arch": "arm64",
       "kind": "dmg",
-      "name": "doIT-0.2.3-mac-arm64.dmg",
-      "size": 137348388,
-      "sha256": "8b4bd29233484be685313fa4aa77deca60bd213b441d5ce76969aed2c5124258",
-      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.3/doIT-0.2.3-mac-arm64.dmg"
+      "name": "doIT-0.2.4-mac-arm64.dmg",
+      "size": 137346978,
+      "sha256": "22092bb27c8f81ecbca178a398ad486ddb9ee86abfe78ff1dee8cd6095ee8f94",
+      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.4/doIT-0.2.4-mac-arm64.dmg"
     },
     {
       "platform": "mac",
       "arch": "x64",
       "kind": "dmg",
-      "name": "doIT-0.2.3-mac-x64.dmg",
-      "size": 144307610,
-      "sha256": "fa439e64e1c492ed0a238fa1099ce352d77b59f15807a75e24555f42cd92a8b9",
-      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.3/doIT-0.2.3-mac-x64.dmg"
+      "name": "doIT-0.2.4-mac-x64.dmg",
+      "size": 144307164,
+      "sha256": "b62b79227ba3785047008ee34bf880d51ea30c4b27b3e6e695e37bb63b0caef8",
+      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.4/doIT-0.2.4-mac-x64.dmg"
     },
     {
       "platform": "mac",
       "arch": "arm64",
       "kind": "mac-zip",
-      "name": "doIT-0.2.3-mac-arm64.zip",
-      "size": 132234430,
-      "sha256": "ffe4edbbf41ddb1b75d518b34eb4af8d4356aa54d5ae3172d1e853575b13b21d",
-      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.3/doIT-0.2.3-mac-arm64.zip"
+      "name": "doIT-0.2.4-mac-arm64.zip",
+      "size": 132235552,
+      "sha256": "23d6714c98e6c4649d6fbb6f1044a8f9358a0f8c6de1910abecd1f0f909ebdfa",
+      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.4/doIT-0.2.4-mac-arm64.zip"
     },
     {
       "platform": "mac",
       "arch": "x64",
       "kind": "mac-zip",
-      "name": "doIT-0.2.3-mac-x64.zip",
-      "size": 139174842,
-      "sha256": "52fcf3b963b4c7c8689a3993a5309a2fd0c0ea7eecc90ab2a6818d6bdee92644",
-      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.3/doIT-0.2.3-mac-x64.zip"
+      "name": "doIT-0.2.4-mac-x64.zip",
+      "size": 139175970,
+      "sha256": "7f888b0eaa8314f0ab932c79009a258d3ebf6fb6fb31f938a12a720049eef849",
+      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.4/doIT-0.2.4-mac-x64.zip"
     },
     {
       "platform": "windows",
       "arch": "arm64",
       "kind": "exe",
-      "name": "doIT-0.2.3-win-arm64.exe",
-      "size": 119478607,
-      "sha256": "506aaf7f35c7955e4633cf6863f98651ceae82695c1fcdeb18d4fb16654e8102",
-      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.3/doIT-0.2.3-win-arm64.exe"
+      "name": "doIT-0.2.4-win-arm64.exe",
+      "size": 119478554,
+      "sha256": "4d2eef353ae3f2a0ad8bf473bbac8d42dde33ba28423ba4510c7ff8662ce8c2e",
+      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.4/doIT-0.2.4-win-arm64.exe"
     },
     {
       "platform": "windows",
       "arch": "ia32",
       "kind": "exe",
-      "name": "doIT-0.2.3-win-ia32.exe",
-      "size": 106238505,
-      "sha256": "48709446e6b46f8f713e6aff19506d2bdba7628ce606208489b402ad7e7eecbb",
-      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.3/doIT-0.2.3-win-ia32.exe"
+      "name": "doIT-0.2.4-win-ia32.exe",
+      "size": 106238951,
+      "sha256": "ccd34d607acc9689c13e732c924ff477aa2d844f721bd2e5944d5190eb221636",
+      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.4/doIT-0.2.4-win-ia32.exe"
     },
     {
       "platform": "windows",
       "arch": "x64",
       "kind": "exe",
-      "name": "doIT-0.2.3-win-x64.exe",
-      "size": 118466799,
-      "sha256": "38ffd430fdf73826599cbdc28b281f1db9861f7503341a4529d3e1e953a5c191",
-      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.3/doIT-0.2.3-win-x64.exe"
+      "name": "doIT-0.2.4-win-x64.exe",
+      "size": 118466741,
+      "sha256": "b2d752f3bd96677315c36f13887fcd2d8d57a4d80f4f503ce193df07996fd78c",
+      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.4/doIT-0.2.4-win-x64.exe"
     },
     {
       "platform": "windows",
       "arch": "arm64",
       "kind": "win-zip",
-      "name": "doIT-0.2.3-win-arm64.zip",
-      "size": 160606840,
-      "sha256": "ed6405dbb904ea9bb35dae2e48fc096ddbf358d8d76664ad88e0585cf2206898",
-      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.3/doIT-0.2.3-win-arm64.zip"
+      "name": "doIT-0.2.4-win-arm64.zip",
+      "size": 160607727,
+      "sha256": "9b8d9b8ab5bf24743e6656efb6103032f169dc2fb3433bd2691db601ea38d009",
+      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.4/doIT-0.2.4-win-arm64.zip"
     },
     {
       "platform": "windows",
       "arch": "ia32",
       "kind": "win-zip",
-      "name": "doIT-0.2.3-win-ia32.zip",
-      "size": 143696542,
-      "sha256": "a1be63474d04ad3cda4af3e4bec5f40d8f0069a8ee93e8d0aab66ad934c9dc1c",
-      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.3/doIT-0.2.3-win-ia32.zip"
+      "name": "doIT-0.2.4-win-ia32.zip",
+      "size": 143697372,
+      "sha256": "9b6f1fcf966b19011f141c4430c59c54c0938c4a57e9982ab9f38151e3272dd3",
+      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.4/doIT-0.2.4-win-ia32.zip"
     },
     {
       "platform": "windows",
       "arch": "x64",
       "kind": "win-zip",
-      "name": "doIT-0.2.3-win-x64.zip",
-      "size": 162216548,
-      "sha256": "8310cc86e6a0eb367cc75034e0ad14ebcd4e6daae8788d291c1109247c56ee64",
-      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.3/doIT-0.2.3-win-x64.zip"
+      "name": "doIT-0.2.4-win-x64.zip",
+      "size": 162217431,
+      "sha256": "d955f4b5c579326727c102b3eb1f8d677b6d924cef71b9f58a3471a3a78e749f",
+      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.4/doIT-0.2.4-win-x64.zip"
     },
     {
       "platform": "linux",
       "arch": "arm64",
       "kind": "appimage",
-      "name": "doIT-0.2.3-linux-arm64.AppImage",
-      "size": 148057872,
-      "sha256": "44d57f02d98f0f7eea6296b6a235179c2581c7c42057639b04637ce605d072bd",
-      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.3/doIT-0.2.3-linux-arm64.AppImage"
+      "name": "doIT-0.2.4-linux-arm64.AppImage",
+      "size": 148057657,
+      "sha256": "53d3956dc6617b297926acf794476d0294ca54572a5426f2f1ff8ff815748aca",
+      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.4/doIT-0.2.4-linux-arm64.AppImage"
     },
     {
       "platform": "linux",
       "arch": "x64",
       "kind": "appimage",
-      "name": "doIT-0.2.3-linux-x86_64.AppImage",
-      "size": 146892557,
-      "sha256": "d786fca7bebd815f5c159f18acc90ed4e9df804aaf73bf8274bcc45994b20741",
-      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.3/doIT-0.2.3-linux-x86_64.AppImage"
+      "name": "doIT-0.2.4-linux-x86_64.AppImage",
+      "size": 146892322,
+      "sha256": "cc41dab6c926834c883dcf7ce8cba72bb0ee79952340aa17bb973f01c7e0c0d9",
+      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.4/doIT-0.2.4-linux-x86_64.AppImage"
     },
     {
       "platform": "linux",
       "arch": "arm64",
       "kind": "deb",
-      "name": "doIT-0.2.3-linux-arm64.deb",
-      "size": 94827542,
-      "sha256": "9a24bc71bfb4aff40686e241940770b38b607ac77c45b973ea94df80b395794e",
-      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.3/doIT-0.2.3-linux-arm64.deb"
+      "name": "doIT-0.2.4-linux-arm64.deb",
+      "size": 94832658,
+      "sha256": "7c2fa6dc7ae338fa9d229732d4fdb46760a8d76c792905b5b38b86b8a42190c7",
+      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.4/doIT-0.2.4-linux-arm64.deb"
     },
     {
       "platform": "linux",
       "arch": "x64",
       "kind": "deb",
-      "name": "doIT-0.2.3-linux-amd64.deb",
-      "size": 99650092,
-      "sha256": "eb18e5706ed236a30c4b9a0d828ccefbb50c0b969439a75a08c9e43610cf1d0f",
-      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.3/doIT-0.2.3-linux-amd64.deb"
+      "name": "doIT-0.2.4-linux-amd64.deb",
+      "size": 99628134,
+      "sha256": "ea081e0f67648e262752529822a1640fa5b552bc15c51daad4408ad12bed33d2",
+      "url": "https://github.com/kallaguntamanojkumar/doit-releases/releases/download/v0.2.4/doIT-0.2.4-linux-amd64.deb"
     }
   ],
   "checksums": "SHA256SUMS.txt"
