@@ -89,7 +89,7 @@ export function normalize(input) {
     version: SCHEMA_VERSION,
     template,
     business: {
-      name: str(b.name, 60) || 'My shop',
+      name: str(b.name, 60) || 'My business',
       tagline: str(b.tagline, 120),
       heading: str(b.heading, 60),
       banner: str(b.banner, 80),

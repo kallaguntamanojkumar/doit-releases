@@ -57,7 +57,7 @@ export const TEMPLATES = {
         banner: 'New season. New you.',
         offer: 'End of season sale: up to 40% off',
         perks: ['Free shipping above ₹999', '7-day easy returns', 'Cash on delivery', 'Quality checked'],
-        heading: 'Shop the collection',
+        heading: 'Explore the collection',
         about: 'A family-run fashion store. We pick every piece ourselves, and if the fit is not right you can return it within 7 days.',
         color: '#be185d', layout: 'store', style: 'elegant',
         address: '3 Fashion Street', hours: 'Every day, 10 am to 9 pm'
@@ -114,7 +114,7 @@ export const TEMPLATES = {
   },
   parts: {
     id: 'parts',
-    name: 'Spare parts shop',
+    name: 'Spare parts and accessories',
     blurb: 'Bike or car parts by category, with the models each fits. Customers order by WhatsApp.',
     icon: '🔧',
     config: {
@@ -287,7 +287,7 @@ export const TEMPLATES = {
         banner: 'Make your house a home',
         offer: 'Free assembly on all furniture',
         perks: ['Free assembly', '1-year furniture warranty', 'Free delivery in the city', '15-day returns'],
-        heading: 'Shop by room',
+        heading: 'Browse by room',
         about: 'We design and sell solid-wood furniture and home decor, made by local craftspeople.',
         color: '#92400e', layout: 'store', style: 'elegant',
         address: '31 Interior Plaza', hours: 'Every day, 10 am to 8 pm'
@@ -338,7 +338,7 @@ export const TEMPLATES = {
   },
   pets: {
     id: 'pets',
-    name: 'Pet shop',
+    name: 'Pet care and supplies',
     blurb: 'Food, toys and care for dogs and cats, in a friendly style.',
     icon: '🐶',
     config: {

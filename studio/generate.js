@@ -78,7 +78,7 @@ then visit http://localhost:8080.
 | File | What it is |
 |------|------------|
 | index.html, styles.css, app.js | The website |
-| site-data.js | Your shop's details and items |
+| site-data.js | Your business details and items |
 | assets/ | Your logo, banner and item pictures |
 | Dockerfile, nginx.conf, .dockerignore | How to run it in a container |
 | ${PROJECT_FILE} | Your project's settings, which the studio reads when you open the project again |

@@ -348,7 +348,7 @@ function check(obj, key, label, hint, after) {
 
 // ---------- tabs ----------
 const TABS = [
-  ['shop', 'Shop'],
+  ['shop', 'Business'],
   ['items', 'Items'],
   ['ordering', 'Ordering']
 ]
@@ -409,7 +409,7 @@ function perkFields(b) {
 function shopPanel() {
   const b = state.config.business
   return [
-    field('Shop name', text(b, 'name', { maxlength: 60 })),
+    field('Business name', text(b, 'name', { maxlength: 60 })),
     field('Tagline', text(b, 'tagline', { maxlength: 120 }), 'One line under the name.'),
     field('Heading above the list', text(b, 'heading', { maxlength: 60 })),
     field('Banner headline', text(b, 'banner', { maxlength: 80 }), 'The big line on the front page.'),
@@ -625,15 +625,15 @@ function orderingPanel() {
     if (o.cart) {
       rest.append(
         h('p', { class: 'muted' }, 'When a customer checks out, their order is written out and sent to you by the options you tick. No payment is taken on the site.'),
-        check(o, 'whatsapp', 'WhatsApp', b.whatsapp ? `Orders go to +${b.whatsapp}.` : 'Add your WhatsApp number on the Shop tab first.'),
-        check(o, 'email', 'Email', b.email ? `Orders go to ${b.email}.` : 'Add your email on the Shop tab first.'),
+        check(o, 'whatsapp', 'WhatsApp', b.whatsapp ? `Orders go to +${b.whatsapp}.` : 'Add your WhatsApp number on the Business tab first.'),
+        check(o, 'email', 'Email', b.email ? `Orders go to ${b.email}.` : 'Add your email on the Business tab first.'),
         field('UPI ID (optional)', text(o, 'upi', { placeholder: 'name@bank' }), 'Adds a “Pay with UPI” button that opens the customer’s UPI app with the total. Works in Indian rupees only.')
       )
     } else {
       rest.append(
         h('p', { class: 'muted' }, 'Visitors see buttons to contact you.'),
-        check(o, 'whatsapp', 'WhatsApp', b.whatsapp ? `Messages go to +${b.whatsapp}.` : 'Add your WhatsApp number on the Shop tab first.'),
-        check(o, 'email', 'Email', b.email ? `Mail goes to ${b.email}.` : 'Add your email on the Shop tab first.')
+        check(o, 'whatsapp', 'WhatsApp', b.whatsapp ? `Messages go to +${b.whatsapp}.` : 'Add your WhatsApp number on the Business tab first.'),
+        check(o, 'email', 'Email', b.email ? `Mail goes to ${b.email}.` : 'Add your email on the Business tab first.')
       )
     }
   }

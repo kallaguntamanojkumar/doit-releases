@@ -126,7 +126,7 @@ export const APP_JS = String.raw`(function () {
   });
   art.hidden = !shown.length || !!S.hero;
   $('hero-cta').hidden = layout === 'services';
-  $('hero-cta').textContent = layout === 'menu' ? 'See the menu' : 'Shop now';
+  $('hero-cta').textContent = layout === 'menu' ? 'See the menu' : 'Explore now';
 
   // ---- categories ----
   var cats = [];
@@ -707,13 +707,13 @@ ${csp ? `<meta http-equiv="Content-Security-Policy" content="default-src 'self';
         <p class="eyebrow" id="tagline"></p>
         <h1 id="banner"></h1>
         <p class="sub" id="hero-sub"></p>
-        <a class="btn light" id="hero-cta" href="#products">Shop now</a>
+        <a class="btn light" id="hero-cta" href="#products">Explore now</a>
       </div>
       <div class="hero-art" id="hero-art" aria-hidden="true"></div>
     </div>
   </section>
-  <section class="perks wrap" id="perks" aria-label="Why shop with us"><ul id="perk-list"></ul></section>
-  <section class="wrap tiles-sec" id="tiles-sec"><h2>Shop by category</h2><div class="tiles" id="tiles"></div></section>
+  <section class="perks wrap" id="perks" aria-label="Why choose us"><ul id="perk-list"></ul></section>
+  <section class="wrap tiles-sec" id="tiles-sec"><h2>Browse by category</h2><div class="tiles" id="tiles"></div></section>
   <section class="wrap" id="products">
     <div class="sec-head">
       <h2 id="heading"></h2>
